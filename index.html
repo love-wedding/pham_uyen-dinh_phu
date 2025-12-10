@@ -22,6 +22,8 @@
         href="https://hilo.id.vn/images/phu_uyen.jpeg"
         sizes="16x16" />
 
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
 
     <style type="text/css">
         * {
@@ -16217,8 +16219,28 @@
 
 
 
-    <script type="text/javascript" src="./js/2d260d55-0d9f-47dd-ad21-262cba2e7782.js"></script>
+    <script type="text/javascript" src="./js/index.js"></script>
 
+    <script>
+    // Lưu alert gốc
+    window._realAlert = window.alert;
+
+    // Ghi đè alert chạy Swal
+    window.alert = function(msg) {
+        if (msg === "Gửi Lời Chúc Thành Công") {
+            Swal.fire({
+                title: "🎉 Gửi lời chúc thành công!",
+                text: "Cảm ơn bạn đã gửi lời chúc ❤️",
+                icon: "success",
+                confirmButtonText: "OK",
+            });
+            return;
+        }
+
+        // Các alert khác vẫn chạy như bình thường
+        window._realAlert(msg);
+    };
+    </script>
 
 <!-- 
     <script disable-devtool-auto url="https://www.wedinviteonline.asia/info"
